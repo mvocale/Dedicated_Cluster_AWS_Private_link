@@ -1,0 +1,43 @@
+# Confluent Cloud Credentials
+# Create these at: https://confluent.cloud/settings/api-keys
+confluent_cloud_api_key    = "YOUR_CONFLUENT_API_KEY"
+confluent_cloud_api_secret = "YOUR_CONFLUENT_API_SECRET"
+
+# Environment Configuration
+environment_name           = "production"
+stream_governance_package  = "ESSENTIALS"
+
+# Network Configuration
+network_name = "aws-privatelink-milan"
+
+# Cluster Configuration
+cluster_name         = "dedicated-kafka-milan"
+cluster_availability = "MULTI_ZONE"
+cluster_cku          = 2
+
+# AWS Configuration
+aws_region     = "eu-south-1"
+aws_account_id = "123456789012"  # Replace with your AWS Account ID
+aws_vpc_id     = "vpc-xxxxxxxxx"  # Replace with your VPC ID
+aws_subnet_ids = [
+  "subnet-xxxxxxxxx",  # Replace with your subnet IDs (at least 2 for MULTI_ZONE)
+  "subnet-yyyyyyyyy",
+  "subnet-zzzzzzzzz"
+]
+
+# Availability Zones for Milan region
+availability_zones = ["eusouth1-az1", "eusouth1-az2", "eusouth1-az3"]
+
+# Tags
+tags = {
+  Environment = "production"
+  ManagedBy   = "terraform"
+  Project     = "confluent-kafka"
+  Team        = "data-platform"
+}
+
+# EC2 Test Instance Configuration
+create_test_instance = true
+ec2_key_name         = "your-key-pair-name"  # Replace with your EC2 key pair name
+ec2_instance_type    = "t3.micro"
+allowed_ssh_cidr     = "0.0.0.0/0"  # Replace with your IP for better security (e.g., "203.0.113.0/32")
